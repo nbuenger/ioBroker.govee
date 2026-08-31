@@ -33,7 +33,12 @@ const ignoredCommands = {
 // Load your modules here, e.g.:
 // const fs = require("fs");
 const axios = require('axios');
-const convert = require('color-convert');
+let convert = require('color-convert');
+// color-convert v3+ ships as an ESM default export; unwrap it so convert.rgb/.hsv/.hex
+// keep working the way this file calls them everywhere below.
+if (convert && convert.default && !convert.rgb) {
+	convert = convert.default;
+}
 var startup = true;
 var lastcommand;
 var devicelist = [];
